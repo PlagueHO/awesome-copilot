@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-11-30
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -937,7 +937,9 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 `/sandbox` supports per-host network allow/deny rules that layer on top of your configured upstream proxy, instead of replacing it. This lets you permit or block specific hosts for sandboxed commands without reconfiguring your whole proxy setup — useful when a sandboxed build or test needs to reach one extra domain (like a package registry mirror) while keeping the rest of your network policy intact.
 
-Host allow and deny rules accept IPv4 and IPv6 CIDR ranges (for example `10.0.0.0/8`) as well as hostnames. On Windows, `sandbox.userPolicy.filesystem.enumeratePaths` in `settings.json` grants enumerate-only access to directories, and the **Sandbox extensions** setting runs extension processes inside the sandbox.
+Host allow and deny rules accept IPv4 and IPv6 CIDR ranges (for example `10.0.0.0/8`) as well as hostnames. On Windows, `sandbox.userPolicy.filesystem.enumeratePaths` in `settings.json` grants enumerate-only access to directories, and the **Sandbox extensions** setting runs extension processes inside the sandbox. To trust custom CA certificates for sandboxed commands behind a TLS-intercepting proxy, set `sandbox.userPolicy.network.extraCaCertificates` in user or managed settings. On macOS, `sandbox.userPolicy.seatbelt.extraMachLookups` allows specific Mach service lookups without enabling Keychain access.
+
+**`env` setting**: Set environment variables for every process Copilot starts — shell commands, local LSP and MCP servers, hooks, and extensions — with the `env` setting, with or without the sandbox. MCP server names are matched case-insensitively in `/mcp` commands and `--disable-mcp-server`, with exact matches taking precedence.
 
 ### Sandbox Session Control
 

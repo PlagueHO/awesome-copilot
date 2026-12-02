@@ -958,6 +958,16 @@ Assisted Permissions are available without enabling experimental mode. In Assist
 - `--host-allow-session-creation` lets remote clients create sessions on a CLI host for a single launch without changing saved settings.
 - Administrators can disable built-in Browser Use with the managed setting `features.browserUse`, and enterprise-managed Shell, Bash, and PowerShell permission rules support regular expressions.
 
+### Transcript Views and Session Controls
+
+- The CLI shows a **concise transcript** by default: each run of tool calls folds into one row. Press `Ctrl+O` to step through collapsed, grouped, and detailed views, or set `timelineExpansion` in `/settings` to pick one permanently.
+- Enable the **Change session directory** tool in `/settings` to let the agent move the session's tools to another existing directory mid-session without reloading project configuration.
+- Terminals that support the Program Resume Protocol (OSC 7577) automatically resume saved local sessions when they restart.
+- Set `COPILOT_ALLOW_PROCESS_SPAWN=0` before starting the CLI to stop its runtime from launching child processes, including shell commands and Git.
+- Press `Up` to recall prompts you canceled with `Ctrl+C` before they were sent, newest first.
+- `/after`, `/every`, and `/loop` accept natural-language schedules even before your first prompt, and `copilot plugin update` reports which plugins changed and which were already current.
+- Assisted Permissions never auto-approves actions matching an explicit enterprise `permissions.ask` rule, and can skip confirmation for eligible local Git commits containing only Copilot's own file-tool changes.
+
 ### Memory and Session Import
 
 Session and memory import commands accept the semantic JSONL interchange format, making it possible to bring saved session history or memory entries into Copilot CLI from an external export rather than starting from scratch.

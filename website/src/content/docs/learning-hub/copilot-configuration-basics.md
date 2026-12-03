@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-03
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -923,6 +923,8 @@ copilot --trust-folder -p "Summarize this repo"   # trust the folder for a one-o
 copilot --disable-client-telemetry                # turn off client telemetry uploads
 ```
 
+To cap spend on a run, set `--max-ai-credits`. The limit applies to the whole session, including subagents, and AI credits used before a resumed session count toward it.
+
 ### The `/config` Sidebar
 
 Run `/config` to open a dedicated sidebar configuration screen inside the CLI, giving you a browsable view of your active settings without leaving the terminal session or hand-editing `config.json`:
@@ -935,6 +937,10 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 `/sandbox` supports per-host network allow/deny rules that layer on top of your configured upstream proxy, instead of replacing it. This lets you permit or block specific hosts for sandboxed commands without reconfiguring your whole proxy setup — useful when a sandboxed build or test needs to reach one extra domain (like a package registry mirror) while keeping the rest of your network policy intact.
 
+Host allow and deny rules accept IPv4 and IPv6 CIDR ranges (for example `10.0.0.0/8`) as well as hostnames. On Windows, `sandbox.userPolicy.filesystem.enumeratePaths` in `settings.json` grants enumerate-only access to directories, and the **Sandbox extensions** setting runs extension processes inside the sandbox. To trust custom CA certificates for sandboxed commands behind a TLS-intercepting proxy, set `sandbox.userPolicy.network.extraCaCertificates` in user or managed settings. On macOS, `sandbox.userPolicy.seatbelt.extraMachLookups` allows specific Mach service lookups without enabling Keychain access.
+
+**`env` setting**: Set environment variables for every process Copilot starts — shell commands, local LSP and MCP servers, hooks, and extensions — with the `env` setting, with or without the sandbox. MCP server names are matched case-insensitively in `/mcp` commands and `--disable-mcp-server`, with exact matches taking precedence.
+
 ### Sandbox Session Control
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
@@ -942,6 +948,29 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 ### Assisted Permissions Guidance
 
 Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
+
+### Session Helpers and Managed Settings
+
+- `/code` opens the current session in VS Code.
+- `/index` manages code indexing, and managed shared `tgrep` indexing is on by default for eligible repositories.
+- `/settings` opens a unified dashboard with global search across settings and local resources, and `copilot config` includes a Fusion tier setting.
+- `COPILOT_SESSION_CWD` is available when launching, and in LSP and local MCP server configs, to refer to the session's working directory.
+- `--host-allow-session-creation` lets remote clients create sessions on a CLI host for a single launch without changing saved settings.
+- Administrators can disable built-in Browser Use with the managed setting `features.browserUse`, and enterprise-managed Shell, Bash, and PowerShell permission rules support regular expressions.
+
+### Transcript Views and Session Controls
+
+- The CLI always uses the **concise transcript**; the classic transcript and the `CONCISE_TRANSCRIPT=false` override have been removed. Each run of tool calls folds into one row. Press `Ctrl+O` to step through collapsed, grouped, and detailed views, or set `timelineExpansion` in `/settings` to pick one permanently.
+- Pass the repeatable `--extension-preload` flag to load trusted Node.js modules before extensions start in local sessions, and combine `--blind` with `--model` to hide the selected model in the terminal during blind evaluations.
+- When you approve a user-installed extension, you can approve it once for all repositories and folders, or only for folders under the current location's parent.
+- `copilot sessions import` and `copilot memories import` accept JSONL files whose version 1 is written as `1.0` or `1e0`, and `copilot instruction list` shows external instruction files even when their `excludeAgent` value contains commas or whitespace.
+- The `--remote`, `--no-remote`, `--remote-export`, and `--no-remote-export` launch flags are available; in non-interactive runs, `--remote` prints a warning on stderr because remote control needs an interactive session.
+- Enable the **Change session directory** tool in `/settings` to let the agent move the session's tools to another existing directory mid-session without reloading project configuration.
+- Terminals that support the Program Resume Protocol (OSC 7577) automatically resume saved local sessions when they restart.
+- Set `COPILOT_ALLOW_PROCESS_SPAWN=0` before starting the CLI to stop its runtime from launching child processes, including shell commands and Git.
+- Press `Up` to recall prompts you canceled with `Ctrl+C` before they were sent, newest first.
+- `/after`, `/every`, and `/loop` accept natural-language schedules even before your first prompt, and `copilot plugin update` reports which plugins changed and which were already current.
+- Assisted Permissions never auto-approves actions matching an explicit enterprise `permissions.ask` rule, and can skip confirmation for eligible local Git commits containing only Copilot's own file-tool changes.
 
 ### Memory and Session Import
 

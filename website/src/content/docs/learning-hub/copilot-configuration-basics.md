@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-11-30
+lastUpdated: 2026-12-03
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -960,7 +960,11 @@ Assisted Permissions are available without enabling experimental mode. In Assist
 
 ### Transcript Views and Session Controls
 
-- The CLI shows a **concise transcript** by default: each run of tool calls folds into one row. Press `Ctrl+O` to step through collapsed, grouped, and detailed views, or set `timelineExpansion` in `/settings` to pick one permanently.
+- The CLI always uses the **concise transcript**; the classic transcript and the `CONCISE_TRANSCRIPT=false` override have been removed. Each run of tool calls folds into one row. Press `Ctrl+O` to step through collapsed, grouped, and detailed views, or set `timelineExpansion` in `/settings` to pick one permanently.
+- Pass the repeatable `--extension-preload` flag to load trusted Node.js modules before extensions start in local sessions, and combine `--blind` with `--model` to hide the selected model in the terminal during blind evaluations.
+- When you approve a user-installed extension, you can approve it once for all repositories and folders, or only for folders under the current location's parent.
+- `copilot sessions import` and `copilot memories import` accept JSONL files whose version 1 is written as `1.0` or `1e0`, and `copilot instruction list` shows external instruction files even when their `excludeAgent` value contains commas or whitespace.
+- The `--remote`, `--no-remote`, `--remote-export`, and `--no-remote-export` launch flags are available; in non-interactive runs, `--remote` prints a warning on stderr because remote control needs an interactive session.
 - Enable the **Change session directory** tool in `/settings` to let the agent move the session's tools to another existing directory mid-session without reloading project configuration.
 - Terminals that support the Program Resume Protocol (OSC 7577) automatically resume saved local sessions when they restart.
 - Set `COPILOT_ALLOW_PROCESS_SPAWN=0` before starting the CLI to stop its runtime from launching child processes, including shell commands and Git.

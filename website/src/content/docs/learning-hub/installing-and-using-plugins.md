@@ -3,7 +3,7 @@ title: 'Installing and Using Plugins'
 description: 'Learn how to find, install, and manage plugins that extend GitHub Copilot CLI with reusable agents, skills, hooks, and integrations.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-06
 relatedArticles:
   - ./building-custom-agents.md
   - ./creating-effective-skills.md
@@ -256,6 +256,10 @@ This opens an interactive list where each installed plugin and its components ar
 `/plugin` also flags installed plugins and marketplaces that have a newer version available upstream, and offers an **Update** action to pull the latest version directly from the dashboard.
 
 The plugins dashboard (`/plugin`, `/mcp`, and `/skills`) is on for all users by default; `/skills`, bare `/mcp`, and `/mcp show` (with no server name) open the dashboard, and `/mcp config` opens the dedicated MCP wizard. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) for the history of the retired `/plugins` command and its dashboard opt-out.
+
+### Installing from ZIP Archives
+
+Marketplace plugins can also be installed from HTTPS ZIP archives, with optional SHA-256 verification so you can confirm the archive matches what the marketplace author published.
 
 ### Installing from GitHub Install Links
 

@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-06
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -960,6 +960,9 @@ Assisted Permissions are available without enabling experimental mode. In Assist
 
 ### Transcript Views and Session Controls
 
+- Turn on the `transparentBackground` setting in `/settings` to keep your terminal's background and transparency while using the GitHub theme.
+- Set `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES` to opt in to size-based rollover for local OpenTelemetry exports; archives are never deleted automatically.
+- Organizations can permit allow-all mode only when sandbox enforcement is mandatory.
 - The CLI always uses the **concise transcript**; the classic transcript and the `CONCISE_TRANSCRIPT=false` override have been removed. Each run of tool calls folds into one row. Press `Ctrl+O` to step through collapsed, grouped, and detailed views, or set `timelineExpansion` in `/settings` to pick one permanently.
 - Pass the repeatable `--extension-preload` flag to load trusted Node.js modules before extensions start in local sessions, and combine `--blind` with `--model` to hide the selected model in the terminal during blind evaluations.
 - When you approve a user-installed extension, you can approve it once for all repositories and folders, or only for folders under the current location's parent.

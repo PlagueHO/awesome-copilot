@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-12-06
+lastUpdated: 2026-12-09
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -982,6 +982,20 @@ Session and memory import commands accept the semantic JSONL interchange format,
 ### Command-Line Parsing
 
 Command-line parsing is handled by a Rust-based grammar that mirrors what the CLI actually parses, which also generates shell completions directly from that grammar — so `copilot <TAB>` offers root flags alongside subcommands, and each subcommand only shows its own options. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) for behavior changes from the previous Commander-based parser.
+
+### Restricting Child Processes and Setting Environment Variables
+
+Set `COPILOT_ALLOW_PROCESS_SPAWN=0` before starting Copilot CLI to prevent its runtime from launching child processes, including shell commands and Git. This suits locked-down, read-only review sessions. Separately, the `env` setting defines environment variables for every process Copilot starts (shell commands, local LSP and MCP servers, hooks, and extensions), with or without the sandbox.
+
+For sandboxed commands behind a TLS-intercepting proxy, add custom CA certificates with `sandbox.userPolicy.network.extraCaCertificates` in user or managed settings.
+
+### Skill Budget, Programmatic Tool Calling, and Display Settings
+
+- If skill descriptions exceed the prompt budget, Copilot CLI warns that skill information was shortened or omitted; adjust the limit with the `SKILL_CHAR_BUDGET` environment variable. Skills listed in `disabledSkills` are left out of the budget.
+- Programmatic tool calling is opt-in and off by default; enable it in `/settings` and restart the CLI.
+- `transparentBackground` keeps your terminal's background and transparency with the GitHub theme, and `showTimelineTimestamps` shows start times, end times, and durations on timeline items.
+- Set `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES` to opt in to size-based rollover of local OpenTelemetry exports (archives are never deleted automatically).
+- `--extension-preload` (repeatable) loads trusted Node.js modules before extensions start, and `--blind` with `--model` hides the selected model for blind evaluations.
 
 ## Compatibility and Migration Notes
 

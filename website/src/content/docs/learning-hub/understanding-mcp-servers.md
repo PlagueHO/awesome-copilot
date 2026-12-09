@@ -3,7 +3,7 @@ title: 'Understanding MCP Servers'
 description: 'Learn how Model Context Protocol servers extend GitHub Copilot with access to external tools, databases, and APIs.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-12-06
+lastUpdated: 2026-12-09
 estimatedReadingTime: '8 minutes'
 tags:
   - mcp
@@ -125,6 +125,8 @@ This guided flow is the recommended way to add new MCP servers, especially for s
 **deferTools** *(optional)*: When set to `false`, the server's tools are always available even when tool search is enabled. By default, tool search can hide rarely-used MCP tools to reduce context noise; setting `deferTools: false` on a server prevents its tools from being deferred, keeping them permanently in the tool list.
 
 **workspaceIndependent** *(optional)*: Set `workspaceIndependent: true` in your MCP config to make tools from eligible local MCP servers available faster across workspaces.
+
+**workspaceIndependent** *(optional)*: Set to `true` in your MCP config to make tools from eligible local MCP servers available faster across workspaces.
 
 ### Allowing MCP Server Instructions
 

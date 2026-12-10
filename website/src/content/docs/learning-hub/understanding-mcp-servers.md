@@ -3,7 +3,7 @@ title: 'Understanding MCP Servers'
 description: 'Learn how Model Context Protocol servers extend GitHub Copilot with access to external tools, databases, and APIs.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-09
 estimatedReadingTime: '8 minutes'
 tags:
   - mcp
@@ -124,6 +124,10 @@ This guided flow is the recommended way to add new MCP servers, especially for s
 
 **deferTools** *(optional)*: When set to `false`, the server's tools are always available even when tool search is enabled. By default, tool search can hide rarely-used MCP tools to reduce context noise; setting `deferTools: false` on a server prevents its tools from being deferred, keeping them permanently in the tool list.
 
+**workspaceIndependent** *(optional)*: Set `workspaceIndependent: true` in your MCP config to make tools from eligible local MCP servers available faster across workspaces.
+
+**workspaceIndependent** *(optional)*: Set to `true` in your MCP config to make tools from eligible local MCP servers available faster across workspaces.
+
 ### Allowing MCP Server Instructions
 
 By default, Copilot CLI limits which MCP server instructions are injected into the system prompt, to avoid noisy or unexpected instructions from servers you may not have fully reviewed. You can opt in to include instructions from **all** connected MCP servers with the `--allow-all-mcp-server-instructions` flag:
@@ -216,6 +220,10 @@ Some MCP servers require authentication to connect to protected resources. GitHu
 > **Tip**: If your MCP server uses OAuth with Dynamic Client Registration but hosts its authorization metadata at a non-standard URL (as some enterprise servers like Atlassian Rovo do), Copilot CLI handles this automatically.
 
 Copilot CLI can sign in to MCP servers using a **Client ID Metadata Document (CIMD)** for OAuth, an alternative to Dynamic Client Registration where the client's identity is published as a metadata document at a URL instead of being registered ahead of time with the authorization server.
+
+### Making Local Servers Available Across Workspaces
+
+Set `workspaceIndependent: true` in an MCP server's config entry to make tools from eligible local MCP servers available faster across workspaces, instead of waiting for each workspace to start the server.
 
 ## How Agents Use MCP Tools
 

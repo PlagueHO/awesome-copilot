@@ -3,7 +3,7 @@ title: 'Installing and Using Plugins'
 description: 'Learn how to find, install, and manage plugins that extend GitHub Copilot CLI with reusable agents, skills, hooks, and integrations.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-06
 relatedArticles:
   - ./building-custom-agents.md
   - ./creating-effective-skills.md
@@ -113,6 +113,8 @@ copilot plugin marketplace browse awesome-copilot
 
 Marketplace manifests can point plugins at a subdirectory of a git repository using a `git-subdir` source, and long plugin descriptions are accepted.
 
+Team plugins can also be installed from marketplaces pinned to a specific branch or tag, or located in a repository subfolder.
+
 Or from within an interactive Copilot session:
 
 ```
@@ -215,6 +217,8 @@ Or from an interactive session:
 
 > **Deprecation notice**: Installing plugins directly from a GitHub repository URL, raw URL, or local file path (e.g., `copilot plugin install github/awesome-copilot`) is deprecated and will be removed in a future release. Use marketplace-based installation instead.
 
+Marketplace plugins can also be distributed as HTTPS ZIP archives, with optional SHA-256 verification so the downloaded archive is checked before it is installed.
+
 ### From VS Code
 
 Browse to the plugin via `@agentPlugins` in the Extensions search view or via **Chat: Plugins** in the Command Palette, then click **Install**.
@@ -254,6 +258,10 @@ This opens an interactive list where each installed plugin and its components ar
 `/plugin` also flags installed plugins and marketplaces that have a newer version available upstream, and offers an **Update** action to pull the latest version directly from the dashboard.
 
 The plugins dashboard (`/plugin`, `/mcp`, and `/skills`) is on for all users by default; `/skills`, bare `/mcp`, and `/mcp show` (with no server name) open the dashboard, and `/mcp config` opens the dedicated MCP wizard. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) for the history of the retired `/plugins` command and its dashboard opt-out.
+
+### Installing from ZIP Archives
+
+Marketplace plugins can also be installed from HTTPS ZIP archives, with optional SHA-256 verification so you can confirm the archive matches what the marketplace author published.
 
 ### Installing from GitHub Install Links
 

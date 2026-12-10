@@ -679,7 +679,7 @@ Use `/diagnose` when a session is behaving unexpectedly — it inspects session 
 
 **Inline image rendering**: The CLI can display images inline in the terminal when your terminal supports it. If an MCP tool, agent, or attachment returns an image, it is rendered directly in the conversation timeline rather than shown as a file path or URL. This works in terminals with image protocol support (such as iTerm2, Kitty, Wezterm, and tmux with appropriate configuration).
 
-**Voice dictation**: Press **Ctrl+Space** to toggle voice dictation on or off, letting you speak a prompt instead of typing it.
+**Voice dictation**: Press **Ctrl+Space** to toggle voice dictation on or off, letting you speak a prompt instead of typing it. Dictation also works for free-text answers when Copilot asks a question. Set `voice.language` to tell dictation which language to expect instead of relying on automatic detection.
 
 The `/ask` command lets you ask a quick question without affecting your conversation history. The current session context is preserved, so you can use it for one-off lookups without derailing an ongoing task. Responses are rendered as full markdown, including tables and formatted links:
 
@@ -937,7 +937,7 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 `/sandbox` supports per-host network allow/deny rules that layer on top of your configured upstream proxy, instead of replacing it. This lets you permit or block specific hosts for sandboxed commands without reconfiguring your whole proxy setup — useful when a sandboxed build or test needs to reach one extra domain (like a package registry mirror) while keeping the rest of your network policy intact.
 
-Host allow and deny rules accept IPv4 and IPv6 CIDR ranges (for example `10.0.0.0/8`) as well as hostnames. On Windows, `sandbox.userPolicy.filesystem.enumeratePaths` in `settings.json` grants enumerate-only access to directories, and the **Sandbox extensions** setting runs extension processes inside the sandbox. To trust custom CA certificates for sandboxed commands behind a TLS-intercepting proxy, set `sandbox.userPolicy.network.extraCaCertificates` in user or managed settings. On macOS, `sandbox.userPolicy.seatbelt.extraMachLookups` allows specific Mach service lookups without enabling Keychain access.
+Host allow and deny rules accept IPv4 and IPv6 CIDR ranges (for example `10.0.0.0/8`) as well as hostnames. On Windows, `sandbox.userPolicy.filesystem.enumeratePaths` in `settings.json` grants enumerate-only access to directories, and the **Sandbox extensions** setting runs extension processes inside the sandbox. To trust custom CA certificates for sandboxed commands behind a TLS-intercepting proxy, set `sandbox.userPolicy.network.extraCaCertificates` in user or managed settings. On macOS, `sandbox.userPolicy.seatbelt.extraMachLookups` allows specific Mach service lookups without enabling Keychain access. To set filesystem rules per operating system, use `sandbox.userPolicy.filesystem.platforms` or edit them in `/sandbox`; `/sandbox policy` shows rules by OS and locked managed rules separately.
 
 **`env` setting**: Set environment variables for every process Copilot starts — shell commands, local LSP and MCP servers, hooks, and extensions — with the `env` setting, with or without the sandbox. MCP server names are matched case-insensitively in `/mcp` commands and `--disable-mcp-server`, with exact matches taking precedence.
 

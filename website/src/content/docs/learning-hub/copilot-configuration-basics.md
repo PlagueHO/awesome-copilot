@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-12-09
+lastUpdated: 2026-12-13
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -937,7 +937,7 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 `/sandbox` supports per-host network allow/deny rules that layer on top of your configured upstream proxy, instead of replacing it. This lets you permit or block specific hosts for sandboxed commands without reconfiguring your whole proxy setup — useful when a sandboxed build or test needs to reach one extra domain (like a package registry mirror) while keeping the rest of your network policy intact.
 
-Host allow and deny rules accept IPv4 and IPv6 CIDR ranges (for example `10.0.0.0/8`) as well as hostnames. On Windows, `sandbox.userPolicy.filesystem.enumeratePaths` in `settings.json` grants enumerate-only access to directories, and the **Sandbox extensions** setting runs extension processes inside the sandbox. To trust custom CA certificates for sandboxed commands behind a TLS-intercepting proxy, set `sandbox.userPolicy.network.extraCaCertificates` in user or managed settings. On macOS, `sandbox.userPolicy.seatbelt.extraMachLookups` allows specific Mach service lookups without enabling Keychain access. To set filesystem rules per operating system, use `sandbox.userPolicy.filesystem.platforms` or edit them in `/sandbox`; `/sandbox policy` shows rules by OS and locked managed rules separately.
+Host allow and deny rules accept IPv4 and IPv6 CIDR ranges (for example `10.0.0.0/8`) as well as hostnames. On Windows, `sandbox.userPolicy.filesystem.enumeratePaths` in `settings.json` grants enumerate-only access to directories, and the **Sandbox extensions** setting runs extension processes inside the sandbox. To trust custom CA certificates for sandboxed commands behind a TLS-intercepting proxy, set `sandbox.userPolicy.network.extraCaCertificates` in user or managed settings. On macOS, `sandbox.userPolicy.seatbelt.extraMachLookups` allows specific Mach service lookups (by name or prefix) without enabling Keychain access, and global Mach service registration can be allowed by name or prefix. To set filesystem rules per operating system, use `sandbox.userPolicy.filesystem.platforms` or edit them in `/sandbox`; `/sandbox policy` shows rules by OS and locked managed rules separately.
 
 **`env` setting**: Set environment variables for every process Copilot starts — shell commands, local LSP and MCP servers, hooks, and extensions — with the `env` setting, with or without the sandbox. MCP server names are matched case-insensitively in `/mcp` commands and `--disable-mcp-server`, with exact matches taking precedence.
 
@@ -952,6 +952,7 @@ Assisted Permissions are available without enabling experimental mode. In Assist
 ### Session Helpers and Managed Settings
 
 - `/code` opens the current session in VS Code.
+- `copilot sessions list` lists local or remote sessions without opening the interactive CLI; add `--json` for script-friendly output.
 - `/index` manages code indexing, and managed shared `tgrep` indexing is on by default for eligible repositories.
 - `/settings` opens a unified dashboard with global search across settings and local resources, and `copilot config` includes a Fusion tier setting.
 - `COPILOT_SESSION_CWD` is available when launching, and in LSP and local MCP server configs, to refer to the session's working directory.

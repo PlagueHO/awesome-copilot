@@ -126,8 +126,6 @@ This guided flow is the recommended way to add new MCP servers, especially for s
 
 **workspaceIndependent** *(optional)*: Set `workspaceIndependent: true` in your MCP config to make tools from eligible local MCP servers available faster across workspaces.
 
-**workspaceIndependent** *(optional)*: Set to `true` in your MCP config to make tools from eligible local MCP servers available faster across workspaces.
-
 ### Allowing MCP Server Instructions
 
 By default, Copilot CLI limits which MCP server instructions are injected into the system prompt, to avoid noisy or unexpected instructions from servers you may not have fully reviewed. You can opt in to include instructions from **all** connected MCP servers with the `--allow-all-mcp-server-instructions` flag:

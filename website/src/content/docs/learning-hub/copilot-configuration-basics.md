@@ -945,6 +945,18 @@ Host allow and deny rules accept IPv4 and IPv6 CIDR ranges (for example `10.0.0.
 
 `/sandbox` can keep sandboxing enabled for the current session only, without changing your global setting. Sandboxed commands can use `HTTPS_PROXY` and `HTTP_PROXY` for host-rule traffic when no sandbox proxy is configured, and sandboxed git on github.com can use a `GITHUB_TOKEN` supplied through `credentials.envVars`. When sandboxed commands inherit your host proxy settings, `NO_PROXY` and `ALL_PROXY` are honored too.
 
+### Sandbox Policy Inspection
+
+`/sandbox policy` shows the operating system the sandbox runs on, the filesystem rules configured per OS, and locked managed rules separately from the rules currently in effect. When you add a user-level filesystem rule with a native absolute path, only the OS running Copilot is selected by default. On macOS, sandbox settings can also allow Mach service lookups by prefix and global Mach service registration by name or prefix.
+
+### Listing Sessions from the Shell
+
+`copilot sessions list` lists local or remote sessions without opening the interactive CLI. Add `--json` for script-friendly output.
+
+### Reasoning Summaries
+
+Use the `reasoningSummary` setting to choose automatic, concise, detailed, or no reasoning summaries for models that provide them.
+
 ### Assisted Permissions Guidance
 
 Assisted Permissions are available without enabling experimental mode. In Assisted permission mode, the `assistedApprovalInstructions` setting lets you supply your own guidance to the permission judge, so confirmation decisions reflect your team's norms (for example, which commands are always safe to run).
@@ -1009,6 +1021,7 @@ This section collects settings and behaviors that **changed or were renamed** in
 - **`worktreeBaseRef` now defaults to `HEAD` for all worktree-creation paths.** The `--worktree` startup flag previously defaulted to branching from the remote default branch instead.
 - **Sandbox local network access is now allowed by default.** Earlier releases blocked localhost and private-network access from sandboxed commands. Current releases allow it, so commands can reach local services; turn off **Allow local network** in `/sandbox` if you want the stricter isolation. Linux sandboxing also requires `slirp4netns`, `nsenter`, `iptables`, `ip6tables`, `iptables-restore`, and `ip6tables-restore` on `PATH`.
 - **`copilot plugins` lost its cross-kind flags.** The `--kind`, `--scope`, `--mcp`, and `--skill` flags were removed; `copilot plugins list` is now an alias of `copilot plugin list` and reports only plugins. Scripts using `copilot plugins install --skill [--scope project]` should switch to `copilot skill add [--project]`, and scripts reading `.plugins` from `copilot plugins list --json` should expect a flat array instead of the previous `{ plugins, errors }` object.
+- **Sandboxed shells always isolate `GH_CONFIG_DIR`.** If you relied on a readable `GH_CONFIG_DIR` with `sandbox.auth.gh` off, set `sandbox.auth.gh: true` so the GitHub CLI can authenticate inside the sandbox.
 - **Auto allow-all mode requires experimental mode.** The previous `AUTO_APPROVAL` environment variable approach was removed in favor of `/experimental on` (or `--experimental`) plus `/allow-all auto`.
 - **Ctrl+D no longer queues messages.** It now uses its default terminal behavior; use **Ctrl+Q** or **Ctrl+Enter** to queue a message instead.
 - **The CLI's command-line parser was rewritten** (moving off Commander to a Rust-based grammar). As a result, some error and help wording changed, `copilot login --host` now works correctly, and `--max-autopilot-continues` no longer accepts scientific notation as a value.

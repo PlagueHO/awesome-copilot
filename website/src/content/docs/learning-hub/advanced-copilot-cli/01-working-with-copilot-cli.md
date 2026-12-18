@@ -140,7 +140,7 @@ Copilot offers many [options to control permissions][permissions-docs], includin
 | Slash command | CLI switch | Description |
 |---|---|---|
 | `/model [MODEL]`, `/models` | `--model=MODEL` | Display available models, or switch the active model for the session. |
-| `/add-dir PATH` | `--add-dir=PATH` | Grant the agent file access to an additional directory beyond the launch folder. |
+| `/add-dir PATH` | `--add-dir=PATH` | Grant the agent file access to an additional directory beyond the launch folder. Add `--save` to the slash command to remember it for future sessions in the repository. |
 | `/list-dirs` | — | Display the directories currently allowed for file access. |
 | `/cwd [PATH]`, `/cd [PATH]` | — | Change (or display) the working directory without restarting the session. |
 | — | `--allow-tool=TOOL` | Pre-approve specific tools (e.g., `shell(git:*)`, `write`, `MyMCP`) so they run without prompting. |

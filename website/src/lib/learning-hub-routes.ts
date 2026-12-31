@@ -47,10 +47,16 @@ const TRANSLATED_PREFIXES = [
   "learning-hub/copilot-workshops/first-steps",
 ];
 const TRANSLATED_WORKSHOP_LANDING = "learning-hub/copilot-workshops";
+/** English lessons under a translated prefix that are not mirrored in locales yet. */
+const UNTRANSLATED = [
+  "learning-hub/copilot-workshops/first-steps/copilot-app/12-deploy-pages",
+  "learning-hub/copilot-workshops/first-steps/copilot-app/13-review",
+];
 
 /** Whether the (unprefixed, English) article id has mirrored translations. */
 export function hasTranslations(englishId: string): boolean {
   const normalized = normalizeLearningHubPath(englishId);
+  if (UNTRANSLATED.includes(normalized)) return false;
   return (
     normalized === TRANSLATED_WORKSHOP_LANDING ||
     TRANSLATED_PREFIXES.some(
